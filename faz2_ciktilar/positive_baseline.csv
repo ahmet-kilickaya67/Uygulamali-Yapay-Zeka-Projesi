@@ -1,0 +1,3 @@
+domain,strategy,accuracy,precision_macro,recall_macro,f1_macro,precision_negative,recall_negative,f1_negative,precision_positive,recall_positive,f1_positive,TN,FP,FN,TP,n
+IMDb test,always_positive,0.5018152480839048,0.2509076240419524,0.5,0.3341391351060972,0.0,0.0,0.0,0.5018152480839048,1.0,0.6682782702121944,0,3705,0,3732,7437
+Metacritic test,always_positive,0.8152370800359955,0.40761854001799774,0.5,0.44910777165252136,0.0,0.0,0.0,0.8152370800359955,1.0,0.8982155433050427,0,47839,0,211082,258921

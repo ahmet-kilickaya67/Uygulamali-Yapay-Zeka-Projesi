@@ -1,0 +1,129 @@
+{
+  "seed": 42,
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "scikit_learn": "1.8.0",
+  "pandas": "3.0.2",
+  "numpy": "2.3.4",
+  "tfidf": {
+    "max_features": 30000,
+    "actual_features": 30000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": true,
+    "norm": "l2",
+    "dtype": "float32",
+    "token_pattern": "(?u)\\b\\w\\w+\\b"
+  },
+  "selection": "IMDb validation macro F1; no retraining on validation or target",
+  "class_labels": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "datasets": {
+    "train": {
+      "n": 34704,
+      "classes": {
+        "positive": 17417,
+        "negative": 17287
+      }
+    },
+    "val": {
+      "n": 7437,
+      "classes": {
+        "positive": 3733,
+        "negative": 3704
+      }
+    },
+    "IMDb test": {
+      "n": 7437,
+      "classes": {
+        "positive": 3732,
+        "negative": 3705
+      }
+    },
+    "Metacritic test": {
+      "n": 258921,
+      "classes": {
+        "positive": 211082,
+        "negative": 47839
+      }
+    }
+  },
+  "exact_text_overlap": {
+    "IMDb test": 0,
+    "Metacritic test": 0,
+    "IMDb test / Metacritic test": 0
+  },
+  "selected_models": {
+    "Logistic Regression": {
+      "parameters": {
+        "C": 2.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "liblinear",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation_macro_f1": 0.9067803472656759,
+      "fit_seconds": 1.0578787999693304
+    },
+    "Linear SVM": {
+      "parameters": {
+        "C": 0.5,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 5000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "validation_macro_f1": 0.9051701060288824,
+      "fit_seconds": 1.2309904999565333
+    },
+    "Random Forest": {
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 60,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation_macro_f1": 0.851313190855796,
+      "fit_seconds": 18.44664159999229
+    }
+  },
+  "total_seconds": 98.97453450004105
+}
