@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 /*.csv
 /faz1_ciktilar/
+/faz2_ciktilar/models/
+/faz2_run.log
