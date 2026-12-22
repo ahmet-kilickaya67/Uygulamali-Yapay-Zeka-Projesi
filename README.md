@@ -100,7 +100,7 @@ python faz2_egitim.py --save-models
 
 | Model | IMDb accuracy | IMDb macro-F1 | Metacritic accuracy | Metacritic macro-F1 |
 | --- | ---: | ---: | ---: | ---: |
-| Logistic Regression | %90,68 | %90,68 | %87,38 | %81,02 |
+| Logistic Regression | %90,68 | %90,68 | %87,38 | %81,03 |
 | Linear SVM | %91,17 | %91,17 | %87,05 | %80,70 |
 | Random Forest | %84,62 | %84,61 | %85,02 | %76,32 |
 
