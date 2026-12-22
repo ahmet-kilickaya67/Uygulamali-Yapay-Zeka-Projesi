@@ -3,7 +3,7 @@
 **Konya Teknik Üniversitesi — Uygulamalı Yapay Zekâ Dersi / Dönem Projesi**
 
 **Proje ekibi:** Oğuzhan Süs, Ahmet Kılıçkaya  
-**Proje aşaması:** Faz 1 — Veri analizi, ön işleme ve yöntem planlaması
+**Proje aşaması:** Faz 2 — Çapraz alan duygu analizi deneyleri
 
 ## Projenin Amacı
 
@@ -29,15 +29,21 @@ Büyük CSV dosyaları depoda tutulmamaktadır; veri setleri kaynak bağlantıla
 - Metacritic'te boş, tekrarlanan veya aynı oyun/platform/metin için çelişkili etiket taşıyan kayıtlar kontrol edilerek temizlendi.
 - Metacritic yorumları yalnızca **hedef alan test verisi** olarak hazırlandı; model eğitiminde kullanılmadı.
 
-## Kullanılması Planlanan Modeller
+## Faz 2'de Eğitilen Modeller
 
 1. TF-IDF + Logistic Regression
-2. TF-IDF + Support Vector Machine (SVM)
+2. TF-IDF + Linear SVM (LinearSVC)
 3. TF-IDF + Random Forest
-4. BiLSTM
-5. DistilBERT
 
-Planlanan değerlendirme metrikleri: **Accuracy, Precision, Recall, F1-score** ve **Confusion Matrix**. Model eğitimleri ve karşılaştırmalı sonuçlar **Faz 2** kapsamında gerçekleştirilecektir.
+Faz 1'de ayrıca önerilen BiLSTM ve DistilBERT bu deneyin kapsamına
+alınmamıştır. Üç model, tebligatta izin verilen 3–5 model aralığındadır.
+Farklı derin öğrenme yöntemleri gelecekteki çalışma konusudur.
+
+Ortak TF-IDF: 30.000 özellik, unigram/bigram, min_df=2, logaritmik terim
+frekansı, L2 normalizasyonu. Sözlük ve IDF değerleri yalnız IMDb eğitim
+kümesinden öğrenilir. Tüm modeller IMDb eğitim kümesinde eğitilir;
+parametreler IMDb doğrulama macro-F1 ile seçilir. Test kümeleri eğitimde
+ve model seçiminde kullanılmaz. Rastgelelik tohumu 42'dir.
 
 ## Kurulum ve Çalıştırma
 
@@ -76,6 +82,50 @@ Program çalıştırıldığında `faz1_ciktilar/` klasörü oluşur. Bu klasör
 
 bulunur. **`main.py` model eğitmez; Faz 1 veri hazırlığını gerçekleştirir.**
 
-## Sonraki Aşama
+## Faz 2 Eğitim ve Değerlendirme
 
-Faz 2'de belirlenen modeller IMDb üzerinde eğitilecek; IMDb test kümesi ve Metacritic hedef alan verisi üzerindeki başarıları karşılaştırılacaktır. Alan değişimi nedeniyle oluşan performans farkları ve hata örnekleri analiz edilecektir.
+Faz 1 çıktı CSV'leri oluştuktan sonra:
+
+```bash
+python faz2_egitim.py
+```
+
+İsteğe bağlı olarak modelleri yerel diske de kaydetmek için:
+
+```bash
+python faz2_egitim.py --save-models
+```
+
+**Gerçek test sonuçları** (macro-F1 sınıflara eşit ağırlık verir):
+
+| Model | IMDb accuracy | IMDb macro-F1 | Metacritic accuracy | Metacritic macro-F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Logistic Regression | %90,68 | %90,68 | %87,38 | %81,02 |
+| Linear SVM | %91,17 | %91,17 | %87,05 | %80,70 |
+| Random Forest | %84,62 | %84,61 | %85,02 | %76,32 |
+
+IMDb test: 7.437 örnek. Metacritic test: 258.921 örnek (211.082 pozitif,
+47.839 negatif). Her örneğe pozitif diyen bir taban çizgisi Metacritic'te
+%81,52 doğruluk fakat %44,91 macro-F1 ve %0 negatif recall elde eder.
+
+Faz 2 çıktı klasörü:
+
+- `test_results.csv`: iki test kümesi için accuracy, macro precision,
+  macro recall, macro-F1, sınıf bazlı metrikler ve karışıklık sayıları.
+- `validation_results.csv`: sekiz parametre denemesinin IMDb doğrulama sonuçları.
+- `experiment_config.json`: seçilen model parametreleri, yazılım sürümleri,
+  veri büyüklükleri, çakışma kontrolü ve eğitim süreleri.
+- `domain_gap.csv`: IMDb ve Metacritic macro-F1 farkı (yüzde puan).
+- `positive_baseline.csv`: hep pozitif tahmin eden basit referans.
+- `prediction_examples.csv`: başarı/hata örnekleri (ilk 450 karakter).
+- Dört PNG karşılaştırma grafiği ve karışıklık matrisleri.
+
+Eğitilen modeller kaydedilirse `faz2_ciktilar/models/` klasöründe bulunur.
+Bunlar ve ham veri CSV'leri GitHub'a eklenmez.
+
+**Deney sınırları:** IMDb'nin orijinal film bazlı 25K/25K ayrımı Kaggle CSV
+sürümünde korunmadığından stratified %70/%15/%15 ayrımı kullanılmıştır.
+Birebir metin çakışmaları bulunmamıştır, ancak anlamsal yakın tekrarlar
+ve film bazında çakışmalar değerlendirilmemiştir. Metacritic etiketleri
+kullanıcı puanından türetilmiştir ve sınıf dağılımı dengesizdir. Sonuçlar
+tek sabit ayrım ve tek rastgelelik tohumu için geçerlidir.
